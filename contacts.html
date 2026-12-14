@@ -97,6 +97,25 @@
           </div>
         </section>
 
+        <section class="section" aria-label="Карта студий">
+          <h2 class="section__title">Мы на карте</h2>
+          <p class="page-lead">Три локации в центре Москвы — выберите ближайшую.</p>
+
+          <div class="map-switch" role="tablist" aria-label="Выбор локации">
+            <button class="map-switch__btn map-switch__btn--active" type="button" data-map="baumanskaya" role="tab" aria-selected="true">Бауманская</button>
+            <button class="map-switch__btn" type="button" data-map="dmitrovskaya" role="tab" aria-selected="false">Дмитровская</button>
+            <button class="map-switch__btn" type="button" data-map="preobrazhenskaya" role="tab" aria-selected="false">Преображенская пл.</button>
+          </div>
+
+          <div class="map-frame">
+            <iframe
+              id="map-frame"
+              src="https://yandex.ru/map-widget/v1/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%9D%D0%B8%D0%B6%D0%BD%D1%8F%D1%8F%20%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D1%81%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%D0%B0%D1%8F%2C%2035%D1%8159&z=16"
+              width="100%" height="420" frameborder="0" allowfullscreen="true"
+              title="Карта: локация Бауманская" loading="lazy"></iframe>
+          </div>
+        </section>
+
         <section class="section" aria-label="Способы связи">
           <h2 class="section__title">Свяжитесь с нами</h2>
           <ul class="contact-channels">

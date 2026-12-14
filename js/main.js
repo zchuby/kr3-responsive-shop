@@ -177,3 +177,45 @@ if (toTopButton) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 }
+
+// Карта на «Контактах»: переключение локаций студии (Яндекс.Карты, виджет).
+(function () {
+  const frame = document.getElementById('map-frame');
+  const buttons = document.querySelectorAll('.map-switch__btn');
+  if (!frame || buttons.length === 0) {
+    return;
+  }
+
+  const LOCATIONS = {
+    baumanskaya: {
+      text: 'Москва, Нижняя Красносельская, 35с59',
+      title: 'Карта: локация Бауманская'
+    },
+    dmitrovskaya: {
+      text: 'Москва, Башиловская, 22',
+      title: 'Карта: локация Дмитровская'
+    },
+    preobrazhenskaya: {
+      text: 'Москва, Малая Черкизовская, 14',
+      title: 'Карта: локация Преображенская площадь'
+    }
+  };
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      buttons.forEach((b) => {
+        b.classList.remove('map-switch__btn--active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      button.classList.add('map-switch__btn--active');
+      button.setAttribute('aria-selected', 'true');
+
+      const location = LOCATIONS[button.dataset.map];
+      if (location) {
+        frame.title = location.title;
+        frame.src = 'https://yandex.ru/map-widget/v1/?text=' +
+          encodeURIComponent(location.text) + '&z=16';
+      }
+    });
+  });
+})();
