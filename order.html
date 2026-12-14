@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Форма бронирования зала: имя, телефон, e-mail, зал, дата и время съёмки, количество часов и согласие на обработку данных.">
   <title>Бронирование зала — Ракурс</title>
+  <!-- Bootstrap 5: базовая сброс-база и утилиты (подключается ПЕРВЫМ,
+             чтобы style.css и responsive.css могли его переопределять) -->
+  <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
   <script src="js/main.js" defer></script>
@@ -47,16 +50,16 @@
 
         <div class="order-form__row">
           <div class="order-form__field">
-          <label class="order-form__label" for="order-name">Имя <span aria-hidden="true">*</span></label>
-          <input class="order-form__input" id="order-name" name="name" type="text"
+          <label class="order-form__label form-label" for="order-name">Имя <span aria-hidden="true">*</span></label>
+          <input class="order-form__input form-control" id="order-name" name="name" type="text"
                  placeholder="Введите ваше имя" minlength="2" autocomplete="given-name"
                  aria-required="true" aria-describedby="order-name-error" required>
           <small class="order-form__error" id="order-name-error" hidden>Укажите имя (минимум 2 символа).</small>
         </div>
 
         <div class="order-form__field">
-          <label class="order-form__label" for="order-email">E-mail <span aria-hidden="true">*</span></label>
-          <input class="order-form__input" id="order-email" name="email" type="email"
+          <label class="order-form__label form-label" for="order-email">E-mail <span aria-hidden="true">*</span></label>
+          <input class="order-form__input form-control" id="order-email" name="email" type="email"
                  placeholder="example@mail.ru" autocomplete="email"
                  aria-required="true" aria-describedby="order-email-error" required>
           <small class="order-form__error" id="order-email-error" hidden>Укажите корректный e-mail, например example@mail.ru.</small>
@@ -65,8 +68,8 @@
 
         <div class="order-form__row">
           <div class="order-form__field">
-          <label class="order-form__label" for="order-phone">Телефон <span aria-hidden="true">*</span></label>
-          <input class="order-form__input" id="order-phone" name="phone" type="tel" inputmode="tel"
+          <label class="order-form__label form-label" for="order-phone">Телефон <span aria-hidden="true">*</span></label>
+          <input class="order-form__input form-control" id="order-phone" name="phone" type="tel" inputmode="tel"
                  placeholder="+7 (900) 000-00-00" pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$"
                  autocomplete="tel" aria-required="true" aria-describedby="order-phone-hint order-phone-error" required>
           <small id="order-phone-hint">Формат: +7 (900) 000-00-00</small>
@@ -74,8 +77,8 @@
         </div>
 
         <div class="order-form__field">
-          <label class="order-form__label" for="order-product">Зал <span aria-hidden="true">*</span></label>
-          <select class="order-form__input" id="order-product" name="product"
+          <label class="order-form__label form-label" for="order-product">Зал <span aria-hidden="true">*</span></label>
+          <select class="order-form__input form-control" id="order-product" name="product"
                   aria-required="true" aria-describedby="order-product-error" required>
             <option value="">Выберите зал</option>
             <option value="consultation">Нужна консультация</option>
@@ -104,16 +107,16 @@
         </div>
 
         <div class="order-form__field">
-          <label class="order-form__label" for="order-date">Дата съёмки <span aria-hidden="true">*</span></label>
-          <input class="order-form__input" id="order-date" name="date" type="date"
+          <label class="order-form__label form-label" for="order-date">Дата съёмки <span aria-hidden="true">*</span></label>
+          <input class="order-form__input form-control" id="order-date" name="date" type="date"
                  aria-required="true" aria-describedby="order-date-error" required>
           <small class="order-form__error" id="order-date-error" hidden>Выберите дату съёмки.</small>
           </div>
         </div>
 
         <div class="order-form__field">
-          <label class="order-form__label" for="order-time">Время начала <span aria-hidden="true">*</span></label>
-          <select class="order-form__input" id="order-time" name="time"
+          <label class="order-form__label form-label" for="order-time">Время начала <span aria-hidden="true">*</span></label>
+          <select class="order-form__input form-control" id="order-time" name="time"
                   aria-required="true" aria-describedby="order-time-error" required>
             <option value="">Выберите время</option>
             <option value="10:00">10:00</option>
@@ -127,13 +130,13 @@
         </div>
 
         <div class="order-form__field">
-          <label class="order-form__label" for="order-comment">Комментарий</label>
-          <textarea class="order-form__input" id="order-comment" name="comment" rows="4"
+          <label class="order-form__label form-label" for="order-comment">Комментарий</label>
+          <textarea class="order-form__input form-control" id="order-comment" name="comment" rows="4"
                     placeholder="Количество часов, реквизит, пожелания к свету"></textarea>
         </div>
 
         <div class="order-form__field order-form__field--checkbox">
-          <label class="order-form__label">
+          <label class="order-form__label form-label">
             <input id="order-agreement" name="agreement" type="checkbox"
                    aria-required="true" aria-describedby="order-agreement-error" required>
             Я согласен на обработку данных <span aria-hidden="true">*</span>
