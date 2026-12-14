@@ -1246,3 +1246,40 @@ a:focus-visible {
 }
 
 .map-frame iframe { display: block; border: 0; }
+
+
+/* Значок места в заголовках локаций */
+.contacts__item-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.loc-icon { color: var(--color-primary); flex: none; }
+
+/* Сетка каналов связи: телефон | время, почта под телефоном */
+.contact-channels--grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(220px, max-content));
+  gap: 12px;
+}
+
+.contact-channel--time { cursor: default; }
+
+@media (max-width: 560px) {
+  .contact-channels--grid { grid-template-columns: 1fr; }
+}
+
+/* Иконки в футере */
+.footer-links a,
+.footer-address {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-ico { color: var(--color-muted); flex: none; }
+
+.footer-links a:hover .footer-ico { color: var(--color-primary); }
+
+.footer-worktime li { align-items: center; }
