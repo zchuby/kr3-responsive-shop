@@ -72,7 +72,21 @@ kr3-responsive-shop/
 ## Lighthouse
 
 Проверены страницы `index.html`, `catalog.html`, `order.html` (категория Accessibility).
-Отчёт сохранён в папке `lighthouse/accessibility-report.png`.
+
+Результаты повторной проверки после исправлений:
+
+- `index.html` — **100/100**
+- `catalog.html` — **100/100**
+- `order.html` — **100/100**
+
+Отчёты сохранены в папке `lighthouse/`:
+`accessibility-report.png` (скриншот) и полные HTML-отчёты
+`accessibility-report-index.html`, `accessibility-report-catalog.html`,
+`accessibility-report-order.html`.
+
+Первая проверка нашла два провала контраста (белый текст бейджей «Скидка»/«Новинка»,
+приглушение карточек «нет в наличии» через `opacity`) — они исправлены в
+PR #2, после чего проверка повторена.
 
 ## Проверенные ширины
 
