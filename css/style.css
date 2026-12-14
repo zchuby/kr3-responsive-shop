@@ -22,8 +22,8 @@ html {
   --color-border: #dddddd;
   --color-surface: #f7f7f7;
   --color-surface-accent: #f2f2f2;
-  --color-danger: #b00020;
-  --color-success: #168a2f;
+  --color-danger: #9a001b;
+  --color-success: #0d6b25;
   --color-success-bg: #eefaf0;
   --color-white: #ffffff;
 
@@ -356,13 +356,20 @@ a:focus-visible {
   background-color: var(--color-surface-accent);
 }
 
-/* Нет в наличии: приглушённая карточка */
+/* Нет в наличии: приглушённая карточка.
+   Полупрозрачность всей карточки занижала контраст текста (КР-3),
+   поэтому приглушаем только изображение и рамку. */
 .product-card--out-of-stock {
-  opacity: 0.7;
+  border-style: dashed;
+}
+
+.product-card--out-of-stock .product-card__image {
+  filter: grayscale(70%);
+  opacity: 0.8;
 }
 
 .product-card--out-of-stock .product-card__price {
-  color: var(--color-muted);
+  color: var(--color-text);
 }
 
 /* Бейдж: строкой над названием, чтобы не перекрывать заголовок */
