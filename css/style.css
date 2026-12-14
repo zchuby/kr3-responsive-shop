@@ -79,6 +79,24 @@ img {
   clip: rect(0 0 0 0);
 }
 
+/* Ссылка «Перейти к содержимому»: скрыта до фокуса с клавиатуры (доступность, КР-3) */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  z-index: 100;
+  padding: var(--space-sm) var(--space-md);
+  color: var(--color-white);
+  background-color: var(--color-primary);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: var(--space-sm);
+  top: var(--space-sm);
+  position: fixed;
+}
+
 /* ===============================
    3. Общие элементы интерфейса
 =============================== */

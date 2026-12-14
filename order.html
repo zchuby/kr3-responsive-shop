@@ -6,14 +6,19 @@
   <meta name="description" content="Форма бронирования зала: имя, телефон, e-mail, зал, дата и время съёмки, количество часов и согласие на обработку данных.">
   <title>Бронирование зала — Ракурс</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
   <script src="js/main.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__logo" href="index.html">Ракурс</a>
 
-      <nav class="site-nav" aria-label="Основная навигация">
+      <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="site-nav">Меню</button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
           <li><a class="site-nav__link" href="index.html">Главная</a></li>
           <li><a class="site-nav__link" href="catalog.html">Наши залы</a></li>
@@ -24,7 +29,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <div class="page-main">
       <ul class="breadcrumbs" aria-label="Хлебные крошки">
         <li><a href="index.html">Главная</a></li>
@@ -40,7 +45,8 @@
       <form class="order-form" id="order-form" action="#" method="post" novalidate>
         <p class="order-form__hint">Поля, отмеченные <span aria-hidden="true">*</span>, обязательны для заполнения.</p>
 
-        <div class="order-form__field">
+        <div class="order-form__row">
+          <div class="order-form__field">
           <label class="order-form__label" for="order-name">Имя <span aria-hidden="true">*</span></label>
           <input class="order-form__input" id="order-name" name="name" type="text"
                  placeholder="Введите ваше имя" minlength="2" autocomplete="given-name"
@@ -54,9 +60,11 @@
                  placeholder="example@mail.ru" autocomplete="email"
                  aria-required="true" aria-describedby="order-email-error" required>
           <small class="order-form__error" id="order-email-error" hidden>Укажите корректный e-mail, например example@mail.ru.</small>
+          </div>
         </div>
 
-        <div class="order-form__field">
+        <div class="order-form__row">
+          <div class="order-form__field">
           <label class="order-form__label" for="order-phone">Телефон <span aria-hidden="true">*</span></label>
           <input class="order-form__input" id="order-phone" name="phone" type="tel" inputmode="tel"
                  placeholder="+7 (900) 000-00-00" pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$"
@@ -100,6 +108,7 @@
           <input class="order-form__input" id="order-date" name="date" type="date"
                  aria-required="true" aria-describedby="order-date-error" required>
           <small class="order-form__error" id="order-date-error" hidden>Выберите дату съёмки.</small>
+          </div>
         </div>
 
         <div class="order-form__field">
