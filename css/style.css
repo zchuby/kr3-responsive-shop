@@ -1283,3 +1283,13 @@ a:focus-visible {
 .footer-links a:hover .footer-ico { color: var(--color-primary); }
 
 .footer-worktime li { align-items: center; }
+
+
+/* TG и VK в одну строку */
+.footer-social-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.footer-social-row__sep { color: var(--color-border); }
