@@ -6,14 +6,19 @@
   <meta name="description" content="Фотостудия «Ракурс» — 15 залов в трёх локациях Москвы: циклорамы, большие окна, свет Profoto. Аренда от 1 часа, бронирование онлайн.">
   <title>Ракурс — фотостудия в Москве, 15 залов в трёх локациях</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
   <script src="js/main.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__logo" href="index.html">Ракурс</a>
 
-      <nav class="site-nav" aria-label="Основная навигация">
+      <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="site-nav">Меню</button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
           <li><a class="site-nav__link site-nav__link--active" href="index.html">Главная</a></li>
           <li><a class="site-nav__link" href="catalog.html">Наши залы</a></li>
@@ -24,7 +29,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <section class="hero">
       <h1 class="hero__title">Фотостудия «Ракурс»</h1>
       <p class="hero__text">
@@ -60,7 +65,10 @@
           <article class="product-card product-card--hit product-card--featured">
             <span class="product-card__badge product-card__badge--hit">Хит</span>
             <p class="product-card__category"><a href="category.html">Преображенская площадь</a></p>
-            <img class="product-card__image" src="images/zal-vozduh.jpg" alt="Зал Воздух: светлый зал с антресолью и лестницей" width="900" height="600" loading="lazy">
+            <picture>
+            <source type="image/webp" srcset="images/zal-vozduh-480.webp 480w, images/zal-vozduh-640.webp 640w, images/zal-vozduh-960.webp 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw">
+            <img class="product-card__image" src="images/zal-vozduh-640.jpg" srcset="images/zal-vozduh-480.jpg 480w, images/zal-vozduh-640.jpg 640w, images/zal-vozduh-960.jpg 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" width="900" height="600" loading="lazy" alt="Зал Воздух: светлый зал с антресолью и лестницей">
+          </picture>
             <h3 class="product-card__title">Воздух</h3>
             <p class="product-card__description">86 м², антресоль и лестница, большие окна. Самый популярный зал.</p>
             <p class="product-card__price">от 3800 руб./час</p>
@@ -73,7 +81,10 @@
           <article class="product-card product-card--discount">
             <span class="product-card__badge product-card__badge--discount">Скидка</span>
             <p class="product-card__category"><a href="category.html">Преображенская площадь</a></p>
-            <img class="product-card__image" src="images/zal-baldezh.jpg" alt="Зал Балдеж: большой зал с циклорамой" width="900" height="600" loading="lazy">
+            <picture>
+            <source type="image/webp" srcset="images/zal-baldezh-480.webp 480w, images/zal-baldezh-640.webp 640w, images/zal-baldezh-960.webp 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw">
+            <img class="product-card__image" src="images/zal-baldezh-640.jpg" srcset="images/zal-baldezh-480.jpg 480w, images/zal-baldezh-640.jpg 640w, images/zal-baldezh-960.jpg 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" width="900" height="600" loading="lazy" alt="Зал Балдеж: большой зал с циклорамой">
+          </picture>
             <h3 class="product-card__title">Балдеж</h3>
             <p class="product-card__description">100 м², циклорама, блэкаут 60%. Самый большой зал студии.</p>
             <p class="product-card__price">от 2800 руб./час <span class="product-card__old-price">3200 руб./час</span></p>
@@ -86,7 +97,10 @@
           <article class="product-card product-card--new">
             <span class="product-card__badge product-card__badge--new">Новинка</span>
             <p class="product-card__category"><a href="category.html">Дмитровская</a></p>
-            <img class="product-card__image" src="images/zal-muza.jpg" alt="Зал Муза: новый зал с циклорамой" width="900" height="600" loading="lazy">
+            <picture>
+            <source type="image/webp" srcset="images/zal-muza-480.webp 480w, images/zal-muza-640.webp 640w, images/zal-muza-960.webp 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw">
+            <img class="product-card__image" src="images/zal-muza-640.jpg" srcset="images/zal-muza-480.jpg 480w, images/zal-muza-640.jpg 640w, images/zal-muza-960.jpg 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" width="900" height="600" loading="lazy" alt="Зал Муза: новый зал с циклорамой">
+          </picture>
             <h3 class="product-card__title">Муза</h3>
             <p class="product-card__description">70 м², циклорама, полный блэкаут. Открыт в 2026 году.</p>
             <p class="product-card__price">от 2400 руб./час</p>

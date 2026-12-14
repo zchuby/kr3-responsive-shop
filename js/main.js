@@ -122,6 +122,53 @@ if (feedbackForm) {
   });
 }
 
+// Мобильная навигация (КР-3): кнопка «Меню» показывает и скрывает навигацию.
+// Без JavaScript меню всегда видно — скрываем его только когда скрипт работает.
+const navToggle = document.querySelector('.site-header__toggle');
+const siteNav = document.getElementById('site-nav');
+
+if (navToggle && siteNav) {
+  document.documentElement.classList.add('js-nav');
+
+  navToggle.addEventListener('click', () => {
+    const isOpen = siteNav.classList.toggle('site-nav--open');
+    navToggle.setAttribute('aria-expanded', String(isOpen));
+  });
+}
+
+// Модальное окно: фокус не выходит за пределы окна, Esc и закрытие возвращают
+// фокус на кнопку, которая окно открыла (доступность, КР-3).
+if (quickDialog && quickButton) {
+  quickDialog.addEventListener('keydown', (event) => {
+    if (event.key !== 'Tab' || !quickDialog.open) {
+      return;
+    }
+
+    const focusable = quickDialog.querySelectorAll(
+      'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])'
+    );
+
+    if (focusable.length === 0) {
+      return;
+    }
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
+  quickDialog.addEventListener('close', () => {
+    quickButton.focus();
+  });
+}
+
 // Кнопка «Наверх»: плавная прокрутка к началу страницы.
 const toTopButton = document.querySelector('.to-top');
 
